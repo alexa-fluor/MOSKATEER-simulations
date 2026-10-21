@@ -1,0 +1,288 @@
+{
+ "n_draws": 40000,
+ "seed": 0,
+ "quantiles": [
+  5,
+  25,
+  50,
+  75,
+  95
+ ],
+ "yang": {
+  "adult_knockdown": 0.8741721854304636,
+  "adult_kd_control": 0.755,
+  "adult_kd_treated": 0.095,
+  "vg_control": 5.9,
+  "vg_treated": 7.1,
+  "control_laid": 35,
+  "control_n": 46,
+  "mutant_laid": 0,
+  "mutant_n": 48,
+  "control_fecundity": 0.7608695652173914,
+  "max_sterility": 0.7608695652173914,
+  "developmental_profile": {
+   "larva_D2": 0.11,
+   "larva_D5": 0.032,
+   "larva_D8": 0.025,
+   "larva_D11": 0.03,
+   "pupa_male": 0.175,
+   "pupa_female": 0.285
+  },
+  "adult_tissue": {
+   "salivary_gland": 0.48,
+   "midgut": 0.002,
+   "ovary": 0.03,
+   "fat_body": 0.006
+  }
+ },
+ "transstadial": {
+  "larva_L2": [
+   1117.17,
+   274.99,
+   "11 pools"
+  ],
+  "larva_L4": [
+   182.49,
+   32.7,
+   "11 pools"
+  ],
+  "pupa": [
+   13.4,
+   5.2,
+   "12 individuals"
+  ],
+  "adult_male": [
+   1145.55,
+   282.97,
+   "4 pools"
+  ],
+  "adult_female": [
+   3067.59,
+   1587.48,
+   "19 pools"
+  ]
+ },
+ "venereal": {
+  "ovary": [
+   13.4,
+   0.4,
+   21
+  ],
+  "spermatheca": [
+   6.6,
+   0.2,
+   20
+  ],
+  "midgut": [
+   402.6,
+   6.4,
+   27
+  ]
+ },
+ "scenarios": {
+  "S1": {
+   "kd": [
+    8.987761091121422e-12,
+    7.294646244362424e-10,
+    1.711889064340847e-08,
+    4.282690582686451e-07,
+    3.453274851581721e-05
+   ],
+   "sterile": [
+    9.28720592042775e-60,
+    8.391499752395161e-36,
+    2.0059020153630703e-21,
+    4.091649294697407e-13,
+    5.3163072576389484e-08
+   ],
+   "mean": 1.5594968819154794e-05,
+   "p_gt_half": 0.0,
+   "p_lt_5pct": 0.999925
+  },
+  "S2": {
+   "kd": [
+    2.49400132202969e-10,
+    2.4510951182605892e-08,
+    7.258554693470326e-07,
+    2.123460115252147e-05,
+    0.0022983562812096477
+   ],
+   "sterile": [
+    9.781283880925298e-50,
+    1.9262945519626092e-28,
+    1.2202049089125788e-16,
+    4.677109669982218e-10,
+    1.5076698858959297e-05
+   ],
+   "mean": 0.0007471458891372137,
+   "p_gt_half": 0.000175,
+   "p_lt_5pct": 0.996725
+  }
+ },
+ "by_halflife": [
+  {
+   "label": "under 1 day",
+   "median_kd": 9.504314148242332e-08,
+   "p_gt_half": 0.0,
+   "mean_sterile": 7.448740939502173e-05
+  },
+  {
+   "label": "1\u20133 days",
+   "median_kd": 7.864692675025016e-07,
+   "p_gt_half": 0.0,
+   "mean_sterile": 0.0004445065628591827
+  },
+  {
+   "label": "3\u20137 days",
+   "median_kd": 3.1315349948252457e-06,
+   "p_gt_half": 0.0003574833174451859,
+   "mean_sterile": 0.001401458947190975
+  },
+  {
+   "label": "7\u201314 days",
+   "median_kd": 5.888029141600911e-06,
+   "p_gt_half": 0.0005913660555884093,
+   "mean_sterile": 0.0018048619757886312
+  }
+ ],
+ "required_f_reach": {
+  "quantiles": [
+   110.18640937862958,
+   3910.491222671723,
+   52368.85723463577,
+   720436.800933873,
+   26111958.45758393
+  ],
+  "frac_impossible": 0.99885
+ },
+ "budget": [
+  [
+   "bacterium-hours across the larval stage",
+   34792.59494680774,
+   null
+  ],
+  [
+   "x total vesicle yield",
+   2041638.6672855467,
+   58.68026430356467
+  ],
+  [
+   "x f_cyto, the OIMV fraction",
+   356.483196538628,
+   0.00017460640918042023
+  ],
+  [
+   "x circRNA per cargo-positive vesicle",
+   1393.998876757018,
+   3.9104195942261373
+  ],
+  [
+   "x barrier crossing into the gonad",
+   0.01321062951263671,
+   9.476786339577086e-06
+  ],
+  [
+   "/ cells in the gonad primordium",
+   2.550277824733209e-07,
+   51800.746508936565
+  ]
+ ],
+ "budget_mrna": 364.0720607977115,
+ "budget_ratio": 7.004871011374349e-10,
+ "budget_needed": 0.5860810202423997,
+ "sensitivity": {
+  "hill_n": -0.8347875248794921,
+  "f_reach": 0.28370107438662573,
+  "omv_rate": 0.20875409135828382,
+  "guide_half_life_h": 0.17329205131137004,
+  "cargo": 0.1464270330142669,
+  "mrna": -0.1438002951197502,
+  "f_cyto": 0.13622112184520074,
+  "n_cells": -0.1351669665147294,
+  "half_kd_ratio": -0.13443577324258488,
+  "n_bact": 0.11730164753306355,
+  "kd50": -0.02144040752165026,
+  "larval_window_h": -0.010945494817403433,
+  "window_h": 0.003842141161651338
+ },
+ "params": [
+  {
+   "name": "PUPAL_BACTERIAL_LOAD",
+   "lo": 2.0,
+   "hi": 100.0,
+   "units": "CFU/pupa",
+   "status": "SOURCED"
+  },
+  {
+   "name": "TOTAL_VESICLES_PER_CELL_PER_HOUR",
+   "lo": 0.1,
+   "hi": 100.0,
+   "units": "vesicles/cell/hour",
+   "status": "NEEDS_SOURCE"
+  },
+  {
+   "name": "F_CYTO",
+   "lo": 0.0001,
+   "hi": 0.01,
+   "units": "fraction",
+   "status": "NEEDS_SOURCE"
+  },
+  {
+   "name": "CIRCRNA_PER_CARGO_VESICLE",
+   "lo": 1.0,
+   "hi": 100.0,
+   "units": "copies/cargo-positive vesicle",
+   "status": "NEEDS_SOURCE"
+  },
+  {
+   "name": "F_REACH_GONAD",
+   "lo": 1e-06,
+   "hi": 0.01,
+   "units": "fraction",
+   "status": "NEEDS_SOURCE"
+  },
+  {
+   "name": "GONAD_PRIMORDIUM_CELLS",
+   "lo": 1000.0,
+   "hi": 100000.0,
+   "units": "cells",
+   "status": "NEEDS_SOURCE"
+  },
+  {
+   "name": "MOSGILT_MRNA_PER_CELL",
+   "lo": 5.0,
+   "hi": 500.0,
+   "units": "copies/cell",
+   "status": "NEEDS_SOURCE"
+  },
+  {
+   "name": "GUIDE_PER_MRNA_FOR_HALF_KD",
+   "lo": 0.01,
+   "hi": 1.0,
+   "units": "ratio",
+   "status": "NEEDS_SOURCE"
+  },
+  {
+   "name": "GUIDE_HALF_LIFE_HOURS",
+   "lo": 6.0,
+   "hi": 336.0,
+   "units": "hours",
+   "status": "NEEDS_SOURCE"
+  },
+  {
+   "name": "STERILITY_KD50",
+   "lo": 0.5,
+   "hi": 0.98,
+   "units": "fraction knockdown",
+   "status": "NEEDS_SOURCE"
+  },
+  {
+   "name": "STERILITY_HILL_N",
+   "lo": 1.0,
+   "hi": 8.0,
+   "units": "dimensionless",
+   "status": "NEEDS_SOURCE"
+  }
+ ],
+ "f_cyto_stated": 0.001
+}

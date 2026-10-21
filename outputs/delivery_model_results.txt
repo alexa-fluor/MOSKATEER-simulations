@@ -1,0 +1,263 @@
+==============================================================================
+MOSKATEER reproductive-tract / sterility model v1
+==============================================================================
+
+[1] gates
+  PASS  adult route is dead [Yang2020] Fig S5
+  PASS  sterility capped by control fecundity
+  PASS  zero dose -> zero sterility
+  PASS  monotone in bacterial dose
+  PASS  window is the pupal mosGILT peak
+  PASS  pupa is the bacterial bottleneck
+  PASS  adult ovary expression is low
+  PASS  cargo rides only OIMVs, not blebs
+  PASS  larval pre-load >= pupal-only
+  PASS  pre-load collapses if guide unstable
+  PASS  required f_reach inverts knockdown
+
+[2] the adult route, as currently modelled in abm.py
+  [Yang2020] Fig S5a  adult mosGILT knockdown   87.4%  (0.755 -> 0.095 rel. rps7)
+  [Yang2020] Fig S5b  Vg in fat body            5.9 -> 7.1  NOT SIGNIFICANT
+  [Yang2020] Fig S2b  mosGILT in adult ovary    0.03 vs 0.48 in SG  (6.2%)
+
+  87% knockdown is BETTER than symbiont delivery achieves ([Ding2023]: 83-87% by
+  injection, less when delivered by the bacterium), and it did nothing. The adult
+  route is not uncertain, it is falsified.   P_sterile_adult = 0.00
+
+  CAVEAT, stated plainly: Fig S5a validated knockdown in SALIVARY GLAND cells,
+  not in the ovary. The dsRNA was injected into the haemocoel, which bathes the
+  ovary, and the adult ovary carries only 6% of SG mosGILT - so the inference is
+  strong, but an ovary-specific qPCR would close it.
+
+[3] the developmental window, and why it is hard
+  [Yang2020] Fig S2c, mosGILT relative to rps7:
+    larva_D2      0.110  ######################
+    larva_D5      0.032  ######
+    larva_D8      0.025  #####
+    larva_D11     0.030  ######
+    pupa_male     0.175  ###################################
+    pupa_female   0.285  #########################################################
+
+  [Kamel2025] transstadial bacterial load (Serratia AS1, CFU):
+    larva_L2         1117.17 +/-  274.99   (11 pools)
+    larva_L4          182.49 +/-   32.70   (11 pools)
+    pupa               13.40 +/-    5.20   (12 individuals)
+    adult_male       1145.55 +/-  282.97   (4 pools)
+    adult_female     3067.59 +/- 1587.48   (19 pools)
+
+  THE COINCIDENCE THAT DEFINES THE PROBLEM: mosGILT peaks in the female
+  pupa (0.285, ~11x the L8 trough) at exactly the stage where the symbiont
+  population is at its life-cycle minimum (13.4 CFU, ~1.2% of the L2 load).
+  About a dozen bacteria must silence an entire developing ovary.
+
+[4] what sterility can mean at most
+  [Yang2020] Fig S1a controls   35/46 WT females laid eggs = 76.1%
+  [Yang2020] Fig S1a mutants    0/48 mutant females laid eggs
+  So the ceiling on any P_sterile scored this way is 0.761, not 1.0.
+  params.py's 0.8 design target is ABOVE the measured control rate.
+
+[5] unsourced parameters in the delivery chain (swept log-uniform)
+  PUPAL_BACTERIAL_LOAD         [2, 100] CFU/pupa             SOURCED
+  TOTAL_VESICLES_PER_CELL_PER_HOUR [0.1, 100] vesicles/cell/hour   NEEDS_SOURCE
+  F_CYTO  (OIMV fraction)      [0.0001, 0.01] fraction             NEEDS_SOURCE
+  CIRCRNA_PER_CARGO_VESICLE    [1, 100] copies/cargo-positive vesicle NEEDS_SOURCE
+  F_REACH_GONAD                [1e-06, 0.01] fraction             NEEDS_SOURCE
+  GONAD_PRIMORDIUM_CELLS       [1000, 100000] cells                NEEDS_SOURCE
+  MOSGILT_MRNA_PER_CELL        [5, 500] copies/cell          NEEDS_SOURCE
+  GUIDE_PER_MRNA_FOR_HALF_KD   [0.01, 1] ratio                NEEDS_SOURCE
+  STERILITY_KD50               [0.5, 0.98] fraction knockdown   NEEDS_SOURCE
+  STERILITY_HILL_N             [1, 8] dimensionless        NEEDS_SOURCE
+  GUIDE_HALF_LIFE_HOURS        [6, 336] hours                NEEDS_SOURCE
+
+[6] Monte Carlo over the admissible space (40k draws, two scenarios)
+  S1  pupal delivery only        - only the 15 h pupal window counts
+  S2  larval pre-load            - amiRNA accumulates across the whole
+                                   larval stage at 10-100x the load and
+                                   decays into the pupal window
+
+          quantile:           5%        25%        50%        75%        95%
+    S1  mosGILT KD:       0.000     0.000     0.000     0.000     0.000
+    S2  mosGILT KD:       0.000     0.000     0.000     0.000     0.002
+    S1   P_sterile:       0.000     0.000     0.000     0.000     0.000
+    S2   P_sterile:       0.000     0.000     0.000     0.000     0.000
+
+  mean P_sterile      S1 0.000      S2 0.001
+  P(P_sterile > 0.5)  S1   0.0%      S2   0.0%
+  P(P_sterile < 0.05) S1 100.0%      S2  99.7%
+
+  SCENARIO 1 IS ESSENTIALLY A DEAD END and that is the useful finding:
+  a dozen bacteria in a 15 h window cannot silence an ovary under any
+  admissible parameterisation. If the payload only acts during the
+  pupal stage, the device does not work.
+
+  S2 IS pMOSK1 AS ANNOTATED, and it does not clear the bar: mean
+  P_sterile 0.001, with 99.7% of draws below 0.05. The construct as
+  drawn - HlyF, tdMCP-2xMTS, Tornado cassette - cannot deliver enough
+  amiRNA to a developing ovary under any admissible parameterisation
+  in this module.
+
+  Both scenarios need the guide made during larval feeding and still
+  present at the pupal mosGILT peak, which is what GUIDE_HALF_LIFE
+  controls - the parameter the circular Tornado payload protects.
+
+  CAUTION ON BOTH NUMBERS: the barrier term F_REACH_GONAD is
+  swept 1e-6 to 1e-2, and that bracket is MY estimate, not data -
+  nothing published measures OMV traversal into an insect gonad. It
+  costs ~5 orders of magnitude at the median and it is the largest
+  single contributor to these numbers after f_cyto. Treat the
+  absolute P_sterile values as soft; the RANKING of the scenarios,
+  and the f_cyto fork, are robust to it because it is common to all.
+
+[7] scenario 2 conditioned on guide stability
+    guide half-life    median KD   P(sterile>0.5)   mean P_sterile
+    <1 day                0.000            0.0%            0.000
+    1-3 days              0.000            0.0%            0.000
+    3-7 days              0.000            0.0%            0.001
+    7-14 days             0.000            0.1%            0.002
+
+  The design question in one line: does the guide survive ~10 days from
+  larval delivery to the pupal window? Everything turns on it.
+
+[8] the inverse problem - what the device must achieve
+  Barrier-crossing fraction f_reach needed for 90% mosGILT knockdown
+  under SCENARIO 1 (pupal delivery only):
+      5th percentile   1.102e+02  <- physically impossible (>1)
+     25th percentile   3.910e+03  <- physically impossible (>1)
+     50th percentile   5.237e+04  <- physically impossible (>1)
+     75th percentile   7.204e+05  <- physically impossible (>1)
+     95th percentile   2.611e+07  <- physically impossible (>1)
+
+  Draws needing f_reach > 1 (i.e. more OMVs delivered than produced): 99.9%
+  That is the quantitative statement of why scenario 1 fails.
+
+[8b] where the orders of magnitude go  (median draw, scenario 2)
+    bacterium-hours across the larval stage       3.479e+04
+    x total vesicle yield   (NEEDS_SOURCE)        2.042e+06
+    x f_cyto, the OIMV frac (NEEDS_SOURCE)        3.565e+02
+    x circRNA per OIMV      (NEEDS_SOURCE)        1.394e+03
+    x barrier crossing      (NEEDS_SOURCE)        1.321e-02
+    / gonad cells           (NEEDS_SOURCE)        2.550e-07
+    target mosGILT mRNA per cell                  3.641e+02
+    => guide:target ratio                         7.005e-10   (need ~0.586 for 50% KD)
+
+  Every multiplier in that chain except the first is NEEDS_SOURCE, so
+  the budget is a statement about what must be measured, not a verdict.
+
+[8c] the OIMV route versus simply secreting the RNA
+  [Ding2023] got significant knockdown and 57.5-65% larval mortality from
+  a gut symbiont - with NO vesicle step. Their Serratia is an rnc- strain
+  carrying a T5 promoter that secretes free dsRNA continuously into the
+  gut lumen, which the larva takes up orally.
+
+  MOSKATEER's OIMV chain inserts three multiplicative terms that oral
+  dsRNA does not pay: total vesicle yield, the OIMV fraction f_cyto,
+  and cargo copies per cargo-positive vesicle. On the median draw:
+      vesicle yield x cargo                 229x
+      f_cyto                           0.000175x   <-- the penalty
+      net                                0.0401x
+      barrier term, for scale          9.48e-06x
+
+  f_cyto is the term the design cannot engineer away with a better
+  fusion protein, because it is a property of vesicle BIOGENESIS, not
+  of cargo capture. HlyF raises bleb OMVs - the class that cannot
+  carry cytoplasmic cargo at all. On the stated 0.1% it is a 1000x
+  penalty applied before any other term.
+
+  What the OMV route buys is real - nuclease protection and a plausible
+  uptake mechanism across the gut epithelium, neither of which free
+  dsRNA has, and both of which act on the barrier term that actually
+  dominates. The model cannot score that trade until OMV yield and
+  f_reach are measured for both routes.
+
+  CONCRETE SUGGESTION: keep the Tornado/MS2/OMV design as the primary
+  arm, and run a secreted-dsRNA arm alongside it. [Ding2023] shows the
+  simpler route clears the bar in the same host at the same life stage,
+  so it is a cheap, informative control - and if OMV yield comes in at
+  the low end of its bracket, it is the device.
+
+[9] sensitivity (Spearman rank correlation with P_sterile, scenario 2)
+  hill_n               -0.835  #################################
+  f_reach              +0.284  ###########
+  omv_rate             +0.209  ########
+  guide_half_life_h    +0.173  #######
+  cargo                +0.146  ######
+  mrna                 -0.144  ######
+  f_cyto               +0.136  #####
+  n_cells              -0.135  #####
+  half_kd_ratio        -0.134  #####
+  n_bact               +0.117  #####
+  kd50                 -0.021  #
+  larval_window_h      -0.011  
+  window_h             +0.004  
+
+[10] what this means for abm.py
+  abm.py:418 sets self.sterile when an ADULT female is colonised, via
+  venereal transfer or a station meal. That mechanism is the one Fig S5
+  rules out. The cascade should become:
+
+    station meal -> male colonised -> mates -> female carries Asaia
+                 -> VERTICAL transfer into her eggs  [0.44, Mancini2016]
+                 -> symbiont persists to the pupa     [13.4 CFU, Kamel2025]
+                 -> amiRNA silences mosGILT in the pupal gonad
+                 -> HER DAUGHTERS emerge sterile
+
+  Consequences the headline numbers will have to absorb:
+    - a ONE-GENERATION LAG before any effect on the adult population
+    - VERTICAL_TRANSMISSION (0.44) becomes rate-limiting, not an amplifier
+    - the 365-day horizon now covers ~12 generations, not ~36 cycles, so
+      the approach to the new equilibrium is much slower
+    - sons are affected too: [Yang2020] Fig S2d, 100% of mutant males had
+      NO testes (siblings 57.1%/31.4%/11.5% with 0/1/2 Te), so the
+      developmental route hits both sexes - partly offsetting the lag
+
+  This module does not touch abm.py. Rewiring the cascade changes every
+  headline number in README.md and all five HTML pages, and should be
+  done deliberately.
+
+==============================================================================
+BOTTOM LINE
+==============================================================================
+  P_STERILE_GIVEN_COLONISED cannot be replaced by a single number, because
+  the parameter as defined - P(a colonised ADULT female lays no eggs) - is
+  measured at ZERO, not 0.8. [Yang2020] ran that exact experiment.
+
+  The construct can still work, through the DEVELOPMENTAL route, and
+  [Ding2023] is the existence proof that a gut symbiont can drive a
+  developmental RNAi phenotype in Anopheles larvae. The cascade just
+  has to be rewired to go through the egg, with a one-generation lag.
+
+  Three structural findings, all falsifiable:
+    - ONLY OIMVs CAN CARRY THE CARGO. tdMCP-2xMTS anchors a cytoplasmic
+      circRNA to the inner-membrane cytoplasmic face; a bleb OMV's lumen
+      is periplasm. On the stated f_cyto = 0.1% that is a 1000x penalty
+      applied before every other term, and HlyF raises the WRONG class.
+    - delivery CANNOT be pupal-only. 99.9% of draws need more OIMVs
+      delivered than the pupal bacteria can physically produce. The
+      guide has to be built up during larval feeding and survive to
+      the pupal mosGILT peak, which makes GUIDE_HALF_LIFE_HOURS a
+      design requirement rather than a nuisance parameter.
+    - the OIMV RATE, not the cargo chemistry, is the lever. The
+      fusion protein controls copies per cargo-positive vesicle; it
+      does not control how many cargo-competent vesicles exist. No
+      improvement to tdMCP-2xMTS moves f_cyto, and HlyF raises the
+      bleb class that cannot carry the payload at all.
+
+  Measurements that collapse the range, in priority order:
+    0. WHERE DOES 0.1% COME FROM? I could not find it in either design
+       doc. Everything below is scaled by it.
+    1. f_cyto in Asaia                     (two-colour FP + nano-flow;
+       the design doc already specs this, and it GATES the whole route)
+    2. total vesicle yield, +/- HlyF       (NTA per OD600 per hour)
+    3. functional guide half-life in vivo  (stem-loop qPCR time course)
+    4. circRNA copies per cargo+ vesicle   (ddPCR on NTA counts)
+    5. Asaia CFU in surface-sterilised pupae  (plate it - [Kamel2025]'s
+       protocol transfers directly, and it is YOUR species)
+
+  (1) and (2) are the same experiment and should be run together.
+  (5) is a week of work, needs no new technique, and replaces the one
+  SOURCED number in this module that is borrowed from the wrong
+  bacterium - see the note on PUPAL_BACTERIAL_LOAD.
+
+  NOTHING IN abm.py OR params.py HAS BEEN CHANGED. Rewiring the cascade
+  moves every headline number in README.md and all five HTML pages.
+==============================================================================

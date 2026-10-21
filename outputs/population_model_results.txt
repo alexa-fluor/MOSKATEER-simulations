@@ -1,0 +1,318 @@
+==============================================================================
+MOSKATEER sugar-trap simulation v5
+==============================================================================
+
+[1] component self-tests
+  PASS  diel schedule matches [Gary2006] daily totals
+  PASS  test_monotone_in_traps
+  PASS  test_ear_scales_as_sqrt_ratio
+  PASS  test_rejects_repellent
+  PASS  test_bounded_probability
+  PASS  test_port_equivalent_radius
+  PASS  test_candidates_ordered
+  PASS  test_old_default_is_an_upper_bound
+  PASS  test_reservoir_sane
+  PASS  test_canopy_sheds_rain
+  PASS  test_cad_matches
+
+[2] station geometry - read off the team's CAD, not assumed
+  source files        cad/iGEM_Sugar_Trap.step, cad/iGEM_Trap_Roof.step
+  feeding ports       4 x 27.5 mm ID (32.5 mm OD), on a 30 mm pitch radius
+  open bait surface   23.76 cm2
+  reservoir           237.6 mL (+28.9 mL stem bore, not connected as drawn)
+  canopy              r 130 mm, 33.2 deg slope, 29.6 mm overhang past the flower head
+  port perch ceiling  37 mosquitoes at once
+
+  The device is a LANDING-AND-FEEDING station, not a suction trap, so
+  Byers' interception radius r has three defensible readings:
+    port_equivalent  r =  27.50 mm   EAR @12.6x = 0.098 m
+    feeder_array     r =  46.25 mm   EAR @12.6x = 0.164 m   <- default
+    silhouette       r = 130.00 mm   EAR @12.6x = 0.461 m
+
+  v4 used r = 0.15 m, LARGER than any dimension on the part (3.2x the default).
+  Every encounter probability below is correspondingly smaller than v4's.
+
+[3] unsourced parameters (swept or derived, never guessed)
+  BAIT_EVAPORATION_RATE          [2.4, 12] mL/day per station
+  CATCH_RATIO_ACETOIN_SULCATONE  [1.5, 12.6] dimensionless
+  CATCH_RATIO_ISOVALERIC_ACID    [1.5, 20] dimensionless
+  EQUILIBRIUM_LARVAL_DENSITY     [333, 5322] larvae/m2
+  FLIGHT_PER_ACTIVE_HOUR         [50, 600] m/hour
+  HABITAT_AREA_PER_HA            [1, 100] m2 habitat / hectare
+  LARVAL_FIELD_SURVIVAL          [0.03, 0.16] fraction
+  P_STERILE_DEVELOPMENTAL        [0, 0.761] probability
+  SEX_SPECIFIC_CATCH_RATIO       [1, 12.6] dimensionless
+
+[4] demographic consistency  [White2011]
+  mean adult life                               10.42 days
+  completed gonotrophic cycles                   3.00   [White2011] eq.5, 1/(exp(mu*delta)-1)
+  lifetime eggs per female                      190.6
+  egg-to-adult survival for stationarity      1.0496%
+
+  THE CONSTRAINT TRIANGLE - three sourced quantities, one operating point
+    [Muriu2012]  measured density dependence over    333 - 5322 larvae/m2
+    [Ndenga2011] 1.8 adults/m2/week implies          57 larvae/m2
+                 (closed form, independent of habitat area and adult density)
+    team README  0.05 adults/m2 = 500 adults/ha      sets habitat area only
+
+  [Ndenga2011] puts the field 6x BELOW the lowest density [Muriu2012]
+  tested. Muriu used high densities deliberately, to elicit competition;
+  field dip-counts of tens of larvae per m2 are ordinary. So the deployment
+  site sits in a weakly density-dependent regime.
+
+  Crucially this extrapolation is DOWNWARD, and the two candidate forms
+  CONVERGE there: divergence 1.09x at 57/m2 and 1.02x at 333/m2,
+  against 4.46x at v3's extrapolated 11,200/m2. The sign of the
+  result cannot depend on the choice of form anywhere in this range.
+
+  BUT the model is only self-regulating at >= ~1000 larvae/m2. Below that
+  the density-dependent term is too weak to hold the untreated population
+  stationary - the control arm fails its gate - so larval competition cannot
+  be what regulates the population at [Ndenga2011] field densities. Something
+  else must, most plausibly rainfall-driven habitat turnover, which is what
+  [White2011] uses: their K(t) is proportional to recent rain and falls to
+  zero in the dry season. This model holds habitat area CONSTANT and so
+  cannot represent that. See README 'Known limits'.
+
+  Operating band used below: 1000 - 5322 larvae/m2 - self-regulating,
+  and inside [Muriu2012]'s measured range.
+
+  [Muriu2012]'s LOWEST measured pupation probability is 9% at 5322/m2.
+  Stationarity needs ~1%. The gap is density-INDEPENDENT field mortality
+  (predation, desiccation, flushing) which their clay pots excluded by
+  design. That factor is PHI, and it is derived, not guessed.
+
+------------------------------------------------------------------------------
+  exponential   operating point 1000 larvae/m2
+------------------------------------------------------------------------------
+  derived PHI (density-independent larval survival) 0.0350  -> 96.5% field mortality
+  habitat calibrated to 500 adults/ha -> 79.5 m2/ha
+  closed-system equilibrium 536 adults/ha -> seeded, and outside density matched to it
+  control arm stationary (1.01x), 506 adults/ha
+
+   traps/ha  P(enc)/h   adults    min    max  vs ctrl  reduction
+          0    0.0000      506    502    512     1.00      0.0%
+          1    0.0098      504    498    509     1.00      0.4%
+          2    0.0195      507    500    512     1.00     -0.2%
+          4    0.0386      504    501    511     1.00      0.4%
+          8    0.0758      506    501    512     1.00      0.1%
+         16    0.1458      508    501    511     1.00     -0.4%
+         24    0.2105      504    498    507     1.00      0.4%
+         50    0.3889      505    500    508     1.00      0.2%
+
+------------------------------------------------------------------------------
+  exponential   operating point 2500 larvae/m2
+------------------------------------------------------------------------------
+  derived PHI (density-independent larval survival) 0.0558  -> 94.4% field mortality
+  NOTE: implied productivity 57.8 vs [Ndenga2011] 1.8 adults/m2/week (32.1x).
+        [Ndenga2011] measured PUDDLES specifically - most productive habitat type,
+        5% of mapped habitats, holding water 43% of occasions - so some gap is
+        expected. Habitat area implied by [Ndenga2011] instead: 186.7 m2/ha.
+  habitat calibrated to 500 adults/ha -> 5.8 m2/ha
+  closed-system equilibrium 473 adults/ha -> seeded, and outside density matched to it
+  control arm stationary (1.00x), 445 adults/ha
+
+   traps/ha  P(enc)/h   adults    min    max  vs ctrl  reduction
+          0    0.0000      445    442    448     1.00      0.0%
+          1    0.0098      447    442    452     1.00     -0.4%
+          2    0.0195      442    439    448     0.99      0.5%
+          4    0.0386      448    441    451     1.01     -0.6%
+          8    0.0758      449    443    453     1.01     -0.8%
+         16    0.1458      446    438    449     1.00     -0.3%
+         24    0.2105      447    444    452     1.00     -0.5%
+         50    0.3889      448    444    453     1.01     -0.7%
+
+------------------------------------------------------------------------------
+  exponential   operating point 5000 larvae/m2
+------------------------------------------------------------------------------
+  derived PHI (density-independent larval survival) 0.1210  -> 87.9% field mortality
+  NOTE: implied productivity 157.6 vs [Ndenga2011] 1.8 adults/m2/week (87.6x).
+        [Ndenga2011] measured PUDDLES specifically - most productive habitat type,
+        5% of mapped habitats, holding water 43% of occasions - so some gap is
+        expected. Habitat area implied by [Ndenga2011] instead: 186.7 m2/ha.
+  habitat calibrated to 500 adults/ha -> 2.1 m2/ha
+  closed-system equilibrium 496 adults/ha -> seeded, and outside density matched to it
+  control arm stationary (0.98x), 476 adults/ha
+
+   traps/ha  P(enc)/h   adults    min    max  vs ctrl  reduction
+          0    0.0000      476    469    479     1.00      0.0%
+          1    0.0098      475    471    480     1.00      0.2%
+          2    0.0195      475    469    481     1.00      0.2%
+          4    0.0386      476    471    480     1.00      0.0%
+          8    0.0758      474    471    480     1.00      0.3%
+         16    0.1458      473    466    477     0.99      0.5%
+         24    0.2105      476    471    480     1.00     -0.1%
+         50    0.3889      474    471    478     1.00      0.5%
+
+------------------------------------------------------------------------------
+  beverton_holt   operating point 1000 larvae/m2
+------------------------------------------------------------------------------
+  derived PHI (density-independent larval survival) 0.0376  -> 96.2% field mortality
+  NOTE: implied productivity 10.5 vs [Ndenga2011] 1.8 adults/m2/week (5.8x).
+        [Ndenga2011] measured PUDDLES specifically - most productive habitat type,
+        5% of mapped habitats, holding water 43% of occasions - so some gap is
+        expected. Habitat area implied by [Ndenga2011] instead: 186.7 m2/ha.
+  habitat calibrated to 500 adults/ha -> 32.1 m2/ha
+  closed-system equilibrium 463 adults/ha -> seeded, and outside density matched to it
+  control arm stationary (1.00x), 437 adults/ha
+
+   traps/ha  P(enc)/h   adults    min    max  vs ctrl  reduction
+          0    0.0000      437    432    439     1.00      0.0%
+          1    0.0098      436    430    440     1.00      0.2%
+          2    0.0195      437    435    443     1.00     -0.1%
+          4    0.0386      435    431    443     1.00      0.4%
+          8    0.0758      437    429    442     1.00     -0.1%
+         16    0.1458      435    430    441     1.00      0.3%
+         24    0.2105      437    432    443     1.00     -0.0%
+         50    0.3889      437    431    443     1.00     -0.1%
+
+------------------------------------------------------------------------------
+  beverton_holt   operating point 2500 larvae/m2
+------------------------------------------------------------------------------
+  derived PHI (density-independent larval survival) 0.0593  -> 94.1% field mortality
+  NOTE: implied productivity 51.9 vs [Ndenga2011] 1.8 adults/m2/week (28.9x).
+        [Ndenga2011] measured PUDDLES specifically - most productive habitat type,
+        5% of mapped habitats, holding water 43% of occasions - so some gap is
+        expected. Habitat area implied by [Ndenga2011] instead: 186.7 m2/ha.
+  habitat calibrated to 500 adults/ha -> 6.5 m2/ha
+  closed-system equilibrium 497 adults/ha -> seeded, and outside density matched to it
+  control arm stationary (0.99x), 472 adults/ha
+
+   traps/ha  P(enc)/h   adults    min    max  vs ctrl  reduction
+          0    0.0000      472    466    478     1.00      0.0%
+          1    0.0098      468    465    472     0.99      0.7%
+          2    0.0195      470    466    475     1.00      0.4%
+          4    0.0386      471    468    473     1.00      0.2%
+          8    0.0758      471    468    476     1.00      0.1%
+         16    0.1458      470    465    473     1.00      0.4%
+         24    0.2105      471    464    478     1.00      0.2%
+         50    0.3889      471    469    475     1.00      0.1%
+
+------------------------------------------------------------------------------
+  beverton_holt   operating point 5000 larvae/m2
+------------------------------------------------------------------------------
+  derived PHI (density-independent larval survival) 0.0955  -> 90.5% field mortality
+  NOTE: implied productivity 120.7 vs [Ndenga2011] 1.8 adults/m2/week (67.1x).
+        [Ndenga2011] measured PUDDLES specifically - most productive habitat type,
+        5% of mapped habitats, holding water 43% of occasions - so some gap is
+        expected. Habitat area implied by [Ndenga2011] instead: 186.7 m2/ha.
+  habitat calibrated to 500 adults/ha -> 2.8 m2/ha
+  closed-system equilibrium 501 adults/ha -> seeded, and outside density matched to it
+  control arm stationary (0.99x), 477 adults/ha
+
+   traps/ha  P(enc)/h   adults    min    max  vs ctrl  reduction
+          0    0.0000      477    474    484     1.00      0.0%
+          1    0.0098      478    474    485     1.00     -0.4%
+          2    0.0195      479    476    482     1.01     -0.6%
+          4    0.0386      480    473    484     1.01     -0.8%
+          8    0.0758      476    475    484     1.00      0.1%
+         16    0.1458      475    470    484     1.00      0.3%
+         24    0.2105      479    474    483     1.01     -0.5%
+         50    0.3889      477    475    483     1.00     -0.0%
+
+==============================================================================
+[5] REDUCTION IN ADULTS, across the whole admissible operating range
+==============================================================================
+   traps/ha     exp@1000     exp@2500     exp@5000     B-H@1000     B-H@2500     B-H@5000
+          0        0.0%         0.0%         0.0%         0.0%         0.0%         0.0% 
+          1        0.4%        -0.4%         0.2%         0.2%         0.7%        -0.4% 
+          2       -0.2%         0.5%         0.2%        -0.1%         0.4%        -0.6% 
+          4        0.4%        -0.6%         0.0%         0.4%         0.2%        -0.8% 
+          8        0.1%        -0.8%         0.3%        -0.1%         0.1%         0.1% 
+         16       -0.4%        -0.3%         0.5%         0.3%         0.4%         0.3% 
+         24        0.4%        -0.5%        -0.1%        -0.0%         0.2%        -0.5% 
+         50        0.2%        -0.7%         0.5%        -0.1%         0.1%        -0.0% 
+
+  Positive = traps reduce the adult population.
+  24 of 42 cells positive; min effect at any trap density -0.8%.
+  The 18 negative cell(s) are all at the weakest end (low trap density,
+  high larval density) and sit inside the control arm's own seed-to-seed
+  spread - they are noise, not a hydra effect. Check the per-point tables
+  above: the trap and control ranges overlap wherever a cell is negative.
+  In v3 the two density-dependence forms gave OPPOSITE signs; that
+  disagreement lived entirely in the extrapolated region beyond
+  [Muriu2012]'s data and is gone once PHI is included. With the CAD
+  geometry the effect is smaller than v4 reported at every trap density,
+  but its sign is unchanged.
+
+==============================================================================
+[6] WHICH INTERCEPTION RADIUS? sensitivity to the CAD reading
+==============================================================================
+  The CAD fixes the dimensions; what it cannot fix is how close a
+  mosquito must come before the station counts as encountered. These
+  three readings bracket it. exponential, operating point 2500 larvae/m2.
+
+   traps/ha       port_equivalent          feeder_array            silhouette       v4 guess 0.15 m
+                        r=27.5 mm             r=46.2 mm            r=130.0 mm            r=150.0 mm
+          0                 0.0%                  0.0%                  0.0%                  0.0% 
+          1                -0.4%                 -0.4%                 -0.3%                 -0.7% 
+          2                -0.1%                  0.5%                 -1.0%                  0.0% 
+          4                 0.0%                 -0.6%                 -0.3%                 -0.5% 
+          8                -0.7%                 -0.8%                 -0.2%                 -0.7% 
+         16                -0.3%                 -0.3%                 -0.2%                 -0.5% 
+         24                -0.3%                 -0.5%                  0.1%                 -0.3% 
+         50                -0.6%                 -0.7%                 -0.4%                 -0.2% 
+
+  Reading the table: the span across the three CAD columns is the
+  honest uncertainty left in the station's physical reach. The last
+  column is what v4 reported, and it is optimistic against all three.
+
+  Port-capacity ceiling (37 perches, 444 meals/station/hour): never binding.
+  At these adult densities the four ports are never the constraint;
+  attraction is. The ceiling would start to bite near 1776+ sugar-seeking
+  mosquitoes per station-hour, far above anything simulated here.
+
+[7] lure status - catch ratio feeding the EAR
+  lure                                catch ratio  status
+  human foot odour (POSITIVE CONTROL)        12.6x  SOURCED
+  acetoin + sulcatone (your blend)     UNMEASURED  NEEDS_SOURCE
+  isovaleric acid                      UNMEASURED  NEEDS_SOURCE
+  any lure, MALE-specific              UNMEASURED  NEEDS_SOURCE
+
+  Every number above is the foot-odour POSITIVE CONTROL, not your blend.
+  [Schmied2008] is female An. gambiae only. The strategy is male-first
+  (males sugar-feed 2.02/day vs females 0.25/day), so the male catch
+  ratio is the measurement that actually sets the achievable trap density.
+
+==============================================================================
+[8] HOW BIG DOES THE TREATED BLOCK HAVE TO BE?
+==============================================================================
+  v5 modelled the surroundings as a constant 2 adults/ha/day trickling
+  into a closed box - no area dependence, no dependence on how depleted
+  the inside was. v6 uses the mean-chord exchange model (params.py):
+    mean chord of a square block   L = 4*Area/Perimeter = 100*sqrt(A) m
+    daily exchange with outside    lambda = DELTA / L
+  at DELTA = 100 m/day net displacement.
+  Immigration and emigration balance when inside == outside, so the
+  control arm is untouched and the term is driven entirely by the
+  depletion the stations create.
+
+  untreated equilibrium 473 adults/ha
+
+   block (ha)  chord (m)  exch/day     8 st/ha    24 st/ha    50 st/ha
+            1        100     1.000       5.1%        5.4%        5.2% 
+            4        200     0.500       8.4%        8.3%        8.3% 
+           16        400     0.250       9.0%        9.2%        9.4% 
+           64        800     0.125       8.8%        9.6%       10.2% 
+          256       1600     0.062       7.5%       10.6%       12.9% 
+         1024       3200     0.031      11.2%       17.0%       21.8% 
+
+  The same stations, the same chemistry, a 1/sqrt(area) difference in
+  outcome. This is why the ATSB Phase III trials were null on every
+  randomised endpoint while their within-trial density gradient was
+  not: plot size, not station density, is the binding constraint.
+  DELTA is unsourced - see params.DAILY_DISPLACEMENT. The SHAPE of
+  this table is a geometric identity; its SCALE needs an MRR figure.
+
+[9] plausibility check against the ATSB Phase III trials
+  [Ashton2026] median ATSB density per hectare: (1.1, 7.9, 23.6)
+  Their gradient: IRR 0.81 (0.74-0.89) per +10 stations/ha, on CLINICAL
+  incidence, observational within-trial. The trials were null on every
+  randomised endpoint, so this is not a dose-response curve.
+
+==============================================================================
+All demographic rates sourced. PHI derived from the no-extrapolation
+constraint. Trap chemistry UNMEASURED - foot odour is a control only.
+==============================================================================
+
+(2454s)

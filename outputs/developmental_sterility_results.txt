@@ -1,0 +1,95 @@
+==============================================================================
+MOSKATEER v7 - sterility through the developmental route
+==============================================================================
+
+treated block 1024 ha · 2500 larvae/m² · 365 d · 9 seed(s) · radius feeder_array
+
+habitat calibrated: 6.03 m²/ha (closed-system control landed at 475 adults/ha)
+
+control arm: 455 adults/ha (seed spread 423-473)
+
+[1] REDUCTION IN ADULTS vs UNTREATED CONTROL
+    developmental route, P(sterile|carried through development) = 0.761
+    (the ceiling from [Yang2020] Fig S1a: 35/46 of WT controls laid)
+
+     traps/ha   adults  reduction   Asaia+  sterile ♀
+            1      452       0.7%       34          2
+            2      443       2.6%       63          4
+            4      426       6.3%      101          6
+            8      424       6.7%      150          9
+           16      406      10.8%      194         12
+           24      404      11.1%      220         14
+           50      385      15.3%      251         16
+
+[1b] WHAT THE CORRECTION COST - identical pipeline, both cascades
+
+     traps/ha  v6 adult route  v7 developmental    delta
+            1            3.9%              0.7%    -3.3
+            2            6.0%              2.6%    -3.4
+            4           11.7%              6.3%    -5.4
+            8           16.2%              6.7%    -9.5
+           16           20.4%             10.8%    -9.6
+           24           27.5%             11.1%   -16.5
+           50           33.5%             15.3%   -18.2
+
+    The v6 column is NOT a prediction - [Yang2020] Fig S5 measured
+    that mechanism at zero. It is here only to show the size of the
+    correction, isolated from every other difference between runs.
+
+[1c] BY INTERCEPTION RADIUS - the three CAD readings
+
+     traps/haport_equivalent 27.5mm   feeder_array 46.2mm    silhouette 130.0mm
+            1                 -0.8%                  0.7%                  3.9%
+            2                  5.4%                  2.6%                  6.0%
+            4                 -0.1%                  6.3%                 11.4%
+            8                  8.0%                  6.7%                  9.2%
+           16                 10.4%                 10.8%                 14.0%
+           24                  9.9%                 11.1%                 16.2%
+           50                 12.4%                 15.3%                 15.2%
+
+[1d] BY TREATED BLOCK SIZE - 24 stations/ha
+
+        block   control   treated  reduction
+         1 ha       453       453      -0.1%
+        16 ha       435       433       0.5%
+      2.6 km²       447       425       4.7%
+       10 km²       455       404      11.1%
+      164 km²       472       317      32.9%
+
+    Unchanged from v6 in shape: the exchange term goes as
+    1/sqrt(area), so a small block is refilled from outside faster
+    than any station density can deplete it. The generation lag
+    makes this WORSE, because the refill runs for a cycle longer
+    before the first sterile offspring emerge.
+
+[2] THE GENERATION LAG - reduction vs time, 24 stations/ha
+    day  30     -1.4%  
+    day  60      3.7%  ##
+    day  90     10.1%  #####
+    day 120     10.9%  #####
+    day 180      8.6%  ####
+    day 270     12.8%  ######
+
+    v6 sterilised the female that was colonised, so its effect
+    appeared within one gonotrophic cycle. v7 has to wait for her
+    eggs to become adults - an aquatic stage of 11 d plus maturation.
+
+[3] DECOMPOSITION - which half of the mechanism is doing the work
+    Sterile males cannot be switched off independently of sterile
+    females in the biology, but they can in the model, so:
+    both sexes (as modelled)         11.1%
+    daughters only, sons fertile      6.5%
+
+[4] SENSITIVITY TO P(sterile | carried through development)
+    The delivery chain that sets this is modelled in tract.py and
+    is dominated by two unmeasured terms, so it is swept here.
+
+     P(sterile)  reduction
+          0.000       0.6%
+          0.100       4.3%
+          0.250       5.5%
+          0.500      10.4%
+          0.761      11.1%
+
+v7_data.json written
+==============================================================================

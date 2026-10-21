@@ -1,0 +1,68 @@
+# MOSKATEER simulations
+
+Simulation code and model outputs for the MOSKATEER project, iGEM 2026, team IISc-Bengaluru.
+The wiki's [Modelling page](https://2026.igem.wiki/iisc-bengaluru/model) is written from the files in `outputs/`.
+
+MOSKATEER tests whether sugar-baited stations carrying an engineered *Asaia* bacterium could suppress
+*Anopheles gambiae* by passing sterility to the next generation. These models ask what the station
+can do, how mosquitoes meet it, and what happens to the whole population.
+
+**How to read the results.** The population results set sterility at its measured ceiling (0.761,
+from Yang et al. 2020), so they are upper bounds under that assumption, not forecasts. The delivery
+model asks whether the current construct can reach that sterility; its answer is that it falls far
+short. Read the two together.
+
+## Layout
+
+| Path | What it is |
+|---|---|
+| `parameters.py` | Every model parameter, each tagged EXACT, SOURCED, DERIVED or NEEDS_SOURCE, with its source |
+| `station_geometry.py` | Station dimensions read from the CAD files in `station_cad/` |
+| `diel_feeding_schedule.py` | Hourly sugar-feeding schedule for males and females (Gary and Foster 2006) |
+| `effective_attraction_radius.py` | Effective attraction radius and the station's encounter probability |
+| `agent_based_model.py` | The population simulation: individual adults, age-structured aquatic stages, one-hour steps |
+| `delivery_model.py` | The delivery model: vesicles, RNA to the gonad, knockdown, sterility (Monte Carlo) |
+| `run_population_model.py` | Tests, habitat calibration, untreated control, and the station-density sweep |
+| `run_developmental_sterility.py` | The final sterility mechanism (passed to offspring) across station density, block size, reach and sterility level |
+| `generate_*.py` | Scripts that produce the files in `outputs/` (table below) |
+| `station_cad/` | STEP files of the station and its roof |
+| `outputs/` | Model outputs (`.json`) and the text reports of the runs (`*_results.txt`) |
+
+## Running
+
+```bash
+pip install -r requirements.txt
+python station_geometry.py            # station dimensions from the CAD
+python parameters.py                  # parameter registry and open items
+python effective_attraction_radius.py # reach and encounter probability
+python run_population_model.py        # full pipeline, about 3 min (--quick: about 30 s)
+python run_developmental_sterility.py # about 6 min on 10 cores
+python delivery_model.py              # delivery model report
+```
+
+`run_developmental_sterility.py` (including `--quick`) overwrites
+`outputs/developmental_sterility.json`; run it in a copy if you want to keep the published file.
+
+## Regenerating the outputs
+
+| Script | Writes | Approx. time | Used on the wiki as |
+|---|---|---|---|
+| `run_developmental_sterility.py` | `outputs/developmental_sterility.json` | 6 min | `v7_data.json` |
+| `generate_reach_reading_table.py` | `outputs/reach_reading_table.json` | 10 min | `radius_table.json` |
+| `generate_robustness_grid.py` | `outputs/robustness_grid.json` | 25 min | `explainer_data.json` |
+| `generate_trajectory_grid.py` | `outputs/trajectory_grid.json` | 6 min | `calculator_data.json` |
+| `generate_delivery_data.py` | `outputs/delivery_model.json` | 2 min | `tract_data.json` |
+
+Runs use fixed seeds. The developmental-sterility output uses seeds 1 to 9 and reports the mean over
+seeds; the reach table and robustness grid use seeds 11, 22, ..., 99 and report the median over seeds.
+The delivery model draws 40,000 Monte Carlo samples with seed 0.
+
+## Sources
+
+The literature behind each parameter is cited next to it in `parameters.py` and `delivery_model.py`.
+The papers themselves are not included in this repository.
+
+## Not in this repository
+
+The flux-balance analysis of the construct's growth cost (Modelling page, "The cost to the bacterium")
+and the dispenser-sizing calculator are separate and are not part of these simulations.
