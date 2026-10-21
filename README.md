@@ -25,6 +25,7 @@ short. Read the two together.
 | `run_population_model.py` | Tests, habitat calibration, untreated control, and the station-density sweep |
 | `run_developmental_sterility.py` | The final sterility mechanism (passed to offspring) across station density, block size, reach and sterility level |
 | `generate_*.py` | Scripts that produce the files in `outputs/` (table below) |
+| `flux_balance_analysis/` | Flux-balance analysis of the construct's growth cost (see below) |
 | `station_cad/` | STEP files of the station and its roof |
 | `outputs/` | Model outputs (`.json`) and the text reports of the runs (`*_results.txt`) |
 
@@ -62,7 +63,21 @@ The delivery model draws 40,000 Monte Carlo samples with seed 0.
 The literature behind each parameter is cited next to it in `parameters.py` and `delivery_model.py`.
 The papers themselves are not included in this repository.
 
+## Flux-balance analysis of the construct's cost
+
+`flux_balance_analysis/flux_balance_burden.py` estimates how much growth the pMOSK1 construct costs
+the bacterium: transcription, the two proteins, and the envelope lost as vesicles. The chassis is
+the *E. coli* model iJO1366 as a stand-in for *Asaia*, in minimal glucose medium, so results are
+relative costs (percent loss of baseline growth), not absolute *Asaia* growth rates. Ribosome
+sequestration is not modelled. The script reads `pMOSK1_annotated.gb` and writes
+`growth_burden_scan.csv` and `growth_burden_scan.png` beside it; the Modelling page's
+"cost to the bacterium" section is drawn from that CSV.
+
+```bash
+pip install cobra biopython matplotlib numpy
+python flux_balance_analysis/flux_balance_burden.py
+```
+
 ## Not in this repository
 
-The flux-balance analysis of the construct's growth cost (Modelling page, "The cost to the bacterium")
-and the dispenser-sizing calculator are separate and are not part of these simulations.
+The dispenser-sizing calculator on the wiki is a small browser tool and is not part of these simulations.
