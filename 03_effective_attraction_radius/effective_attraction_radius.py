@@ -27,7 +27,13 @@ there are three defensible readings of it (27.50 / 46.25 / 130.00 mm). All three
 are swept; see geometry.R_TRAP_CANDIDATES. The 0.15 m that v4 used is larger
 than any dimension on the device.
 """
-import math
+import math, os, sys
+_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+for _d in ("01_station_geometry", "04_population_lifecycle_model"):
+    _p = os.path.join(_ROOT, _d)
+    if _p not in sys.path:
+        sys.path.insert(0, _p)
+
 import numpy as np
 import parameters as prm
 

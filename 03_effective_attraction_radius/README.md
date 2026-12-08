@@ -1,6 +1,6 @@
 # 3. Effective Attraction Radius and Encounter Rate
 
-**Code:** [`effective_attraction_radius.py`](../effective_attraction_radius.py)  
+**Code:** [`effective_attraction_radius.py`](effective_attraction_radius.py)  
 **Related figures:** [`figures/reach-vs-catch.png`](../figures/reach-vs-catch.png)
 
 ## Why we did this
@@ -19,7 +19,7 @@ Because interception scales with cross-sectional area (which goes as radius squa
 EAR = r_trap * sqrt(C_baited / C_unbaited)
 ```
 
-Here `r_trap` is the physical interception radius of the station (from [01_station_geometry.md](01_station_geometry.md)) and `C_baited / C_unbaited` is the **catch ratio**: how many times more mosquitoes a baited station catches compared to an identical unbaited one.
+Here `r_trap` is the physical interception radius of the station (from [01_station_geometry](../01_station_geometry/README.md)) and `C_baited / C_unbaited` is the **catch ratio**: how many times more mosquitoes a baited station catches compared to an identical unbaited one.
 
 Once we have `EAR`, a mosquito flying a path length `v` metres in one active hour sweeps out an encounter strip of area `2 * EAR * v`. With `N` stations spread over an area `A` (in m²), the expected number of encounters per hour is:
 

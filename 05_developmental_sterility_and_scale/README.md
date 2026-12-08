@@ -1,6 +1,6 @@
 # 5. Developmental Sterility, Block-Size Scaling, and Robustness Sweeps
 
-**Code:** [`run_developmental_sterility.py`](../run_developmental_sterility.py), [`generate_reach_reading_table.py`](../generate_reach_reading_table.py), [`generate_robustness_grid.py`](../generate_robustness_grid.py), [`generate_trajectory_grid.py`](../generate_trajectory_grid.py)  
+**Code:** [`run_developmental_sterility.py`](run_developmental_sterility.py), [`generate_reach_reading_table.py`](generate_reach_reading_table.py), [`generate_robustness_grid.py`](generate_robustness_grid.py), [`generate_trajectory_grid.py`](generate_trajectory_grid.py)  
 **Outputs:** [`outputs/developmental_sterility_results.txt`](../outputs/developmental_sterility_results.txt), [`outputs/developmental_sterility.json`](../outputs/developmental_sterility.json), [`outputs/reach_reading_table.json`](../outputs/reach_reading_table.json), [`outputs/robustness_grid.json`](../outputs/robustness_grid.json), [`outputs/trajectory_grid.json`](../outputs/trajectory_grid.json)  
 **Related figures:** [`figures/block-size.png`](../figures/block-size.png), [`figures/residence-time.png`](../figures/residence-time.png), [`figures/mechanism-correction.png`](../figures/mechanism-correction.png), [`figures/radius-readings.png`](../figures/radius-readings.png), [`figures/sterility-sensitivity.png`](../figures/sterility-sensitivity.png), [`figures/robustness-grid.png`](../figures/robustness-grid.png)
 
@@ -42,7 +42,7 @@ One silver lining: because *mosGILT* also sterilises sons and *An. gambiae* fema
 
 ## The governing result: residence time and block size
 
-Why did 1 hectare fail in [04_population_lifecycle_model.md](04_population_lifecycle_model.md) while 10 km² gave 11.1%? Everything about deployment scale comes from one geometric formula.
+Why did 1 hectare fail in [04_population_lifecycle_model](../04_population_lifecycle_model/README.md) while 10 km² gave 11.1%? Everything about deployment scale comes from one geometric formula.
 
 For a square treated block of area `A` hectares, the mean chord length (average straight-line distance across the block, `4 * Area / Perimeter`) is:
 
@@ -142,4 +142,4 @@ All headline reductions above (10-16% at 10 km², ~30% at 164 km²) assume two t
 1. Our lure performs as well as human foot odour (`12.6x` catch ratio).
 2. Our construct reaches the biological sterility ceiling (`P(sterile) = 0.761`).
 
-The next write-up ([06_in_mosquito_delivery_model.md](06_in_mosquito_delivery_model.md)) tests whether the construct can actually get anywhere near `P(sterile) = 0.5`, let alone `0.761`.
+The next write-up ([06_in_mosquito_delivery_model](../06_in_mosquito_delivery_model/README.md)) tests whether the construct can actually get anywhere near `P(sterile) = 0.5`, let alone `0.761`.

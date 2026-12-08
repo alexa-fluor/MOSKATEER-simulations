@@ -1,6 +1,6 @@
 # 1. Station Geometry and Physical Limits
 
-**Code:** [`station_geometry.py`](../station_geometry.py), [`station_cad/iGEM_Sugar_Trap.step`](../station_cad/iGEM_Sugar_Trap.step), [`station_cad/iGEM_Trap_Roof.step`](../station_cad/iGEM_Trap_Roof.step)  
+**Code:** [`station_geometry.py`](station_geometry.py), [`station_cad/iGEM_Sugar_Trap.step`](station_cad/iGEM_Sugar_Trap.step), [`station_cad/iGEM_Trap_Roof.step`](station_cad/iGEM_Trap_Roof.step)  
 **Related figures:** [`figures/station-cad.png`](../figures/station-cad.png), [`figures/station-plan.png`](../figures/station-plan.png), [`figures/refill-time.png`](../figures/refill-time.png)
 
 ## Why we did this
@@ -27,7 +27,7 @@ Checking the geometry turned up a small hardware surprise: the four feeding-tube
 
 ## Three ways to read the station's size
 
-Our station is not a suction trap with an intake fan. It is a passive landing-and-feeding station where a mosquito has to land on the head and drink from one of four ports. In the encounter model (covered in [03_effective_attraction_radius.md](03_effective_attraction_radius.md)), we need a single radius `r` representing how big the station looks to a passing mosquito.
+Our station is not a suction trap with an intake fan. It is a passive landing-and-feeding station where a mosquito has to land on the head and drink from one of four ports. In the encounter model (covered in [03_effective_attraction_radius](../03_effective_attraction_radius/README.md)), we need a single radius `r` representing how big the station looks to a passing mosquito.
 
 The CAD gives exact dimensions, but it cannot tell us how close a mosquito must get before it counts as having "found" the station. Instead of picking one arbitrary number, we carry three clear readings forward through every downstream simulation:
 

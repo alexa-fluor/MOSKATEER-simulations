@@ -42,8 +42,14 @@ The optimistic column is the ceiling and therefore the BEST case, and it is the
 value abm.Config defaults to, so it is the column that matches run_developmental_sterility.py's
 headline. Quote that one as the best case, not as the expected case.
 """
-import copy, json, math, os, time
+import copy, json, math, os, sys, time
 from concurrent.futures import ProcessPoolExecutor
+
+_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+for _d in ("01_station_geometry", "02_diel_feeding_schedule", "03_effective_attraction_radius", "04_population_lifecycle_model"):
+    _p = os.path.join(_ROOT, _d)
+    if _p not in sys.path:
+        sys.path.insert(0, _p)
 
 import numpy as np
 
@@ -367,7 +373,7 @@ def main():
         seeds=list(SEEDS),
         days=DAYS,
     )
-    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "outputs", "robustness_grid.json"), "w") as f:
+    with open(os.path.join(_ROOT, "outputs", "robustness_grid.json"), "w") as f:
         json.dump(out, f, indent=1)
     print(f"\nwrote outputs/robustness_grid.json ({time.time()-t0:.0f}s)")
 

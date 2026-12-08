@@ -17,6 +17,11 @@ Writes outputs/trajectory_grid.json.
 """
 import os
 import copy, json, math, sys, time
+_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+for _d in ("01_station_geometry", "02_diel_feeding_schedule", "03_effective_attraction_radius", "04_population_lifecycle_model"):
+    _p = os.path.join(_ROOT, _d)
+    if _p not in sys.path:
+        sys.path.insert(0, _p)
 import numpy as np
 import parameters as prm, agent_based_model as abm, run_population_model as runner
 
@@ -108,7 +113,7 @@ def main():
                      vertical=ref.vertical_transmission),
         seeds=list(SEEDS),
     )
-    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "outputs", "trajectory_grid.json"), "w") as f:
+    with open(os.path.join(_ROOT, "outputs", "trajectory_grid.json"), "w") as f:
         json.dump(out, f, separators=(",", ":"))
     print(f"\nwrote outputs/trajectory_grid.json ({time.time()-t0:.0f}s)")
 

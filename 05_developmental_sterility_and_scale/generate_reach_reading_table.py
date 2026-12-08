@@ -9,8 +9,14 @@ quoting.
 
 Writes outputs/reach_reading_table.json.
 """
-import copy, json, math, os, time
+import copy, json, math, os, sys, time
 from concurrent.futures import ProcessPoolExecutor
+
+_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+for _d in ("01_station_geometry", "02_diel_feeding_schedule", "03_effective_attraction_radius", "04_population_lifecycle_model"):
+    _p = os.path.join(_ROOT, _d)
+    if _p not in sys.path:
+        sys.path.insert(0, _p)
 
 import numpy as np
 
@@ -85,7 +91,7 @@ def main():
             out["table"][str(area)][r] = [
                 round(100.0 * (1.0 - got[(r, area, s)] / ctrl), 1)
                 for s in STATIONS]
-    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "outputs", "reach_reading_table.json"), "w") as f:
+    with open(os.path.join(_ROOT, "outputs", "reach_reading_table.json"), "w") as f:
         json.dump(out, f, indent=1)
     print(f"wrote outputs/reach_reading_table.json ({time.time()-t0:.0f}s)")
 

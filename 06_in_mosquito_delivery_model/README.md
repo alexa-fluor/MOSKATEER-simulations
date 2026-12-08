@@ -1,12 +1,12 @@
 # 6. In-Mosquito Delivery Model (Vesicle-to-Gonad RNAi Budget)
 
-**Code:** [`delivery_model.py`](../delivery_model.py), [`generate_delivery_data.py`](../generate_delivery_data.py)  
+**Code:** [`delivery_model.py`](delivery_model.py), [`generate_delivery_data.py`](generate_delivery_data.py)  
 **Outputs:** [`outputs/delivery_model_results.txt`](../outputs/delivery_model_results.txt), [`outputs/delivery_model.json`](../outputs/delivery_model.json)  
 **Related figures:** [`figures/expression-load.png`](../figures/expression-load.png), [`figures/budget-waterfall.png`](../figures/budget-waterfall.png), [`figures/sensitivity.png`](../figures/sensitivity.png)
 
 ## Why we built this model
 
-In [05_developmental_sterility_and_scale.md](05_developmental_sterility_and_scale.md), the population simulation gave us a clear target: to suppress a mosquito population by around 10% on a 10 km² block, our engineered *Asaia* strain needs to sterilise at least **50% of the daughters** that carry it through development (`P(sterile) >= 0.5`).
+In [05_developmental_sterility_and_scale](../05_developmental_sterility_and_scale/README.md), the population simulation gave us a clear target: to suppress a mosquito population by around 10% on a 10 km² block, our engineered *Asaia* strain needs to sterilise at least **50% of the daughters** that carry it through development (`P(sterile) >= 0.5`).
 
 `delivery_model.py` asks whether our actual genetic construct, **pMOSK1** (which expresses HlyF to boost vesicle production, a `tdMCP-2xMTS` fusion protein to tether RNA to the inner membrane, and a Tornado circular amiRNA targeting *mosGILT*), can physically deliver enough guide RNA to a developing pupal ovary to hit that bar.
 

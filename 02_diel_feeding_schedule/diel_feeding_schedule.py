@@ -24,6 +24,13 @@ Quoted basis:
   both    "As with males, female sugar feeding and flight were virtually absent
            during photophase."
 """
+import os, sys
+_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+for _d in ("01_station_geometry", "04_population_lifecycle_model"):
+    _p = os.path.join(_ROOT, _d)
+    if _p not in sys.path:
+        sys.path.insert(0, _p)
+
 import numpy as np
 import parameters as prm
 

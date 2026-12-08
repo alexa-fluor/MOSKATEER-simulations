@@ -1,8 +1,8 @@
 # 7. Flux-Balance Analysis of Construct Metabolic Burden
 
-**Code:** [`flux_balance_analysis/flux_balance_burden.py`](../flux_balance_analysis/flux_balance_burden.py), [`flux_balance_analysis/pMOSK1_annotated.gb`](../flux_balance_analysis/pMOSK1_annotated.gb)  
-**Outputs:** [`flux_balance_analysis/growth_burden_scan.csv`](../flux_balance_analysis/growth_burden_scan.csv), [`outputs/fba_data.json`](../outputs/fba_data.json)  
-**Related figures:** [`flux_balance_analysis/growth_burden_scan.png`](../flux_balance_analysis/growth_burden_scan.png), [`figures/fba-burden.png`](../figures/fba-burden.png)
+**Code:** [`flux_balance_burden.py`](flux_balance_burden.py), [`pMOSK1_annotated.gb`](pMOSK1_annotated.gb)  
+**Outputs:** [`growth_burden_scan.csv`](growth_burden_scan.csv), [`outputs/fba_data.json`](../outputs/fba_data.json)  
+**Related figures:** [`growth_burden_scan.png`](growth_burden_scan.png), [`figures/fba-burden.png`](../figures/fba-burden.png)
 
 ## Why we did this
 
@@ -20,7 +20,7 @@ Because *E. coli* is a stand-in, we report **relative growth loss (% drop from b
 
 ### Three burden drains built from the actual plasmid sequence
 
-The script reads [`pMOSK1_annotated.gb`](../flux_balance_analysis/pMOSK1_annotated.gb) directly, translates the coding sequences, and adds explicit mass- and charge-balanced reactions to `iJO1366` (using closing polymer pseudo-metabolites so COBRApy's `check_mass_balance()` verifies that no atoms are silently recycled):
+The script reads [`pMOSK1_annotated.gb`](pMOSK1_annotated.gb) directly, translates the coding sequences, and adds explicit mass- and charge-balanced reactions to `iJO1366` (using closing polymer pseudo-metabolites so COBRApy's `check_mass_balance()` verifies that no atoms are silently recycled):
 
 1. **Transcription (`Ptac` to `rrnB T1`):** Derived from 20 plasmid copies (ColE1/pBR322 + *rop* medium copy) firing at 0.1 initiations/s (`max rate = 0.040 umol transcript/gDW/h`). The script splits the transcript by real nucleotide fate: the **circular amiRNA** between the two twister ribozymes leaves the cell in vesicles (nucleotides permanently lost), while the **mRNA and ribozyme debris** turn over in minutes and recycle back to NMPs (costing only the pyrophosphate energy). Two bounding cases (all nucleotides recycled vs all nucleotides retained) are also run.
 2. **Protein translation (`HlyF` and `tdMCP-2xMTS`):** Exact amino-acid compositions of **HlyF (369 aa)** and the **tdMCP-2xMTS fusion (327 aa)**, each paying 2 ATP + 2 GTP per peptide bond (4 ATP-equivalents per residue). Each protein is swept from 0% to 10% of the cell's baseline amino-acid synthesis flux.
@@ -66,7 +66,7 @@ Purely stoichiometric FBA only counts raw material and ATP/GTP costs. It does **
 
 ## The cross-model takeaway
 
-Reading this FBA result alongside the delivery model ([06_in_mosquito_delivery_model.md](06_in_mosquito_delivery_model.md)) gives one of the most useful conclusions in the project:
+Reading this FBA result alongside the delivery model ([06_in_mosquito_delivery_model](../06_in_mosquito_delivery_model/README.md)) gives one of the most useful conclusions in the project:
 
 - **FBA says the cell can easily afford pMOSK1** (~1% to 2.5% growth loss at realistic expression). Metabolic capacity is not limiting the bacterium.
 - **The delivery model says the RNA still arrives ~9 orders of magnitude short** of silencing *mosGILT* in the pupal ovary.

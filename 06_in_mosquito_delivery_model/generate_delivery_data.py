@@ -5,7 +5,14 @@ that the wiki's Modelling page quotes.
     python generate_delivery_data.py     # ~2 min
 """
 import os
+import sys
 import json
+
+_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+_HERE = os.path.dirname(os.path.abspath(__file__))
+for _p in (_HERE, os.path.join(_ROOT, "01_station_geometry"), os.path.join(_ROOT, "04_population_lifecycle_model")):
+    if _p not in sys.path:
+        sys.path.insert(0, _p)
 
 import numpy as np
 
@@ -131,7 +138,7 @@ def main():
         "f_cyto_stated": T.F_CYTO_TEAM_STATED,
     }
 
-    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "outputs", "delivery_model.json"), "w") as f:
+    with open(os.path.join(_ROOT, "outputs", "delivery_model.json"), "w") as f:
         json.dump(data, f, indent=1)
     print(f"outputs/delivery_model.json written  ({N_DRAWS} draws)")
     print(f"  S1 mean P_sterile  {data['scenarios']['S1']['mean']:.4f}")

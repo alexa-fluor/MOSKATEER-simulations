@@ -1,6 +1,6 @@
 # 4. Population Lifecycle Model and the Single-Hectare Test
 
-**Code:** [`agent_based_model.py`](../agent_based_model.py), [`parameters.py`](../parameters.py), [`run_population_model.py`](../run_population_model.py)  
+**Code:** [`agent_based_model.py`](agent_based_model.py), [`parameters.py`](parameters.py), [`run_population_model.py`](run_population_model.py)  
 **Outputs:** [`outputs/population_model_results.txt`](../outputs/population_model_results.txt), [`outputs/params.json`](../outputs/params.json)  
 **Related figures:** [`figures/trajectories.png`](../figures/trajectories.png)
 
@@ -109,4 +109,4 @@ Our audit caught two linked bugs (tracked as F23 and F24 in the project audit):
 1. Section [8] divides open-system treated arms (with immigration/emigration turned on) by a **closed-system** equilibrium (with exchange turned off).
 2. In `agent_based_model.py`, arriving immigrants had their gonotrophic clock reset to zero instead of drawn uniformly across the 3-day cycle, causing any open control arm to sit 5% to 9% below the closed equilibrium even with **zero stations**.
 
-Because of that baseline mismatch, section [8] inflates every block size by a fake 5% to 9% offset. For all block-size numbers, use the properly matched per-area controls in `run_developmental_sterility.py` and `outputs/reach_reading_table.json` (covered in [05_developmental_sterility_and_scale.md](05_developmental_sterility_and_scale.md)).
+Because of that baseline mismatch, section [8] inflates every block size by a fake 5% to 9% offset. For all block-size numbers, use the properly matched per-area controls in `run_developmental_sterility.py` and `outputs/reach_reading_table.json` (covered in [05_developmental_sterility_and_scale](../05_developmental_sterility_and_scale/README.md)).

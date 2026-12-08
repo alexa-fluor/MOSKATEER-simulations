@@ -1,6 +1,6 @@
 # 2. Diel Sugar-Feeding Schedule
 
-**Code:** [`diel_feeding_schedule.py`](../diel_feeding_schedule.py)  
+**Code:** [`diel_feeding_schedule.py`](diel_feeding_schedule.py)  
 **Related figures:** [`figures/sugar-feeding.png`](../figures/sugar-feeding.png)
 
 ## Why we did this

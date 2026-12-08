@@ -42,6 +42,11 @@ Papers used (the papers themselves are not included in this repository):
 """
 from dataclasses import dataclass
 from typing import Optional
+import os, sys
+_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+_GEO_DIR = os.path.join(_ROOT, "01_station_geometry")
+if _GEO_DIR not in sys.path:
+    sys.path.insert(0, _GEO_DIR)
 
 import station_geometry as _geom
 import math

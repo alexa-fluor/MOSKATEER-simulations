@@ -28,7 +28,12 @@ Fixes carried over from moskateer.cpp
 """
 from __future__ import annotations
 from dataclasses import dataclass, field
-import math
+import math, os, sys
+_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+for _d in ("01_station_geometry", "02_diel_feeding_schedule", "03_effective_attraction_radius", "04_population_lifecycle_model"):
+    _p = os.path.join(_ROOT, _d)
+    if _p not in sys.path:
+        sys.path.insert(0, _p)
 import numpy as np
 import parameters as prm
 import station_geometry as geo

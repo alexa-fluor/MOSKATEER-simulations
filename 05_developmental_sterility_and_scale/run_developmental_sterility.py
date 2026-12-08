@@ -32,6 +32,12 @@ import json
 import sys
 from concurrent.futures import ProcessPoolExecutor
 
+_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+for _d in ("01_station_geometry", "02_diel_feeding_schedule", "03_effective_attraction_radius", "04_population_lifecycle_model"):
+    _p = os.path.join(_ROOT, _d)
+    if _p not in sys.path:
+        sys.path.insert(0, _p)
+
 import numpy as np
 
 import agent_based_model as abm
@@ -253,7 +259,7 @@ def main():
            "table": table, "lag": lag, "decomposition": dec,
            "sensitivity_p_sterile": sens,
            "p_sterile_developmental": abm.Config().p_sterile_developmental}
-    json.dump(out, open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "outputs", "developmental_sterility.json"), "w"), indent=1)
+    json.dump(out, open(os.path.join(_ROOT, "outputs", "developmental_sterility.json"), "w"), indent=1)
     print("\noutputs/developmental_sterility.json written")
     print(line)
 
