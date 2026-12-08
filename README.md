@@ -28,6 +28,7 @@ short. Read the two together.
 | `flux_balance_analysis/` | Flux-balance analysis of the construct's growth cost (see below) |
 | `station_cad/` | STEP files of the station and its roof |
 | `outputs/` | Model outputs (`.json`) and the text reports of the runs (`*_results.txt`) |
+| `figures/` | The figures on the Modelling page, and the scripts that draw them from `outputs/` |
 
 ## Running
 
@@ -78,6 +79,25 @@ pip install cobra biopython matplotlib numpy
 python flux_balance_analysis/flux_balance_burden.py
 ```
 
+## Figures
+
+`figures/make_plots.py` draws every plot on the Modelling page from the files in `outputs/`, and
+`figures/render_cad.py` renders the station from the STEP files in `station_cad/`. The two
+extraction helpers, `figures/extract_params.py` and `figures/extract_fba.py`, turn `parameters.py`
+and the flux-balance CSV into `outputs/params.json` and `outputs/fba_data.json`, which the plots and
+the wiki's parameter tables read.
+
+The scripts were written to run from the wiki repository, so their `D` and `OUT` paths point at the
+wiki's own `src/` tree; set those to `outputs/` and `figures/` to run them here.
+
+```bash
+pip install matplotlib numpy
+python figures/make_plots.py
+```
+
 ## Not in this repository
 
-The dispenser-sizing calculator on the wiki is a small browser tool and is not part of these simulations.
+The dispenser-sizing calculator on the wiki is a small browser tool and is not part of these
+simulations. Neither are the two outer-membrane-vesicle sections of the Modelling page, the
+stochastic scission size model and the MepS formation-rate model: those were worked through
+analytically rather than as scripts in this codebase.

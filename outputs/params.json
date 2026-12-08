@@ -1,0 +1,332 @@
+[
+ {
+  "name": "ADULT_MORTALITY",
+  "value": 0.096,
+  "units": "1/day",
+  "status": "SOURCED",
+  "source": "[White2011] Table 1, posterior mu_M = 0.096 (0.087-0.101) /day",
+  "note": "",
+  "lo": 0.087,
+  "hi": 0.101
+ },
+ {
+  "name": "DAILY_SURVIVAL",
+  "value": 0.9084640160687062,
+  "units": "fraction/day",
+  "status": "DERIVED",
+  "source": "exp(-ADULT_MORTALITY) = exp(-0.096) = 0.9085",
+  "note": "Old moskateer.cpp used 0.008/hour -> 0.825/day, unattributed.",
+  "lo": null,
+  "hi": null
+ },
+ {
+  "name": "GONOTROPHIC_CYCLE",
+  "value": 3.0,
+  "units": "days",
+  "status": "SOURCED",
+  "source": "[White2011] Table 1, delta = 3 days",
+  "note": "Old code used 2 days.",
+  "lo": null,
+  "hi": null
+ },
+ {
+  "name": "EGGS_PER_BATCH",
+  "value": 63.6,
+  "units": "eggs",
+  "status": "DERIVED",
+  "source": "[White2011] beta = 21.19 eggs/mosquito/day (11.57-25.31) x 3-day cycle = 63.6, under the stated cap eps_max = 93.6",
+  "note": "Old code used 5-10, i.e. ~10x too low.",
+  "lo": 34.7,
+  "hi": 75.9
+ },
+ {
+  "name": "AQUATIC_DURATION",
+  "value": 11.0,
+  "units": "days",
+  "status": "SOURCED",
+  "source": "[White2011] d_E 6.64 + d_L 3.72 + d_P 0.64 = 11.0 days",
+  "note": "",
+  "lo": 6.9,
+  "hi": 15.6
+ },
+ {
+  "name": "LARVAL_TO_PUPA_DAYS",
+  "value": 10.36,
+  "units": "days",
+  "status": "DERIVED",
+  "source": "[White2011] d_E 6.64 + d_L 3.72 (early + late larval instars, excludes pupae)",
+  "note": "d_E in [White2011] Table 1 is 'development time of EARLY LARVAL INSTARS', not an egg stage; their model has no separate egg compartment. v3 labelled this 'egg-to-pupation', which is wrong. The number is unchanged; the aquatic pipeline is larva-to-pupa and oviposition enters at instar 1.",
+  "lo": null,
+  "hi": null
+ },
+ {
+  "name": "LARVAL_S0",
+  "value": 0.479,
+  "units": "fraction",
+  "status": "DERIVED",
+  "source": "[Muriu2012] Exp 2 pupation probabilities, fitted S(L)=S0*exp(-L/K); S0=0.479",
+  "note": "Density-independent egg-to-pupa survival. Old code had ZERO aquatic mortality - the `continue` skipped the death check, so 100% of eggs became adults.",
+  "lo": 0.42,
+  "hi": 0.54
+ },
+ {
+  "name": "LARVAL_K",
+  "value": 3229.0,
+  "units": "larvae/m2",
+  "status": "DERIVED",
+  "source": "[Muriu2012] same fit; K = 3229 larvae/m2 (R^2 = 0.9997)",
+  "note": "THE carrying-capacity parameter. Without it the untreated population grows exponentially and any intervention looks miraculous - which is exactly what the original model did (500 -> ~15,000 in 192 days).",
+  "lo": 2200.0,
+  "hi": 4600.0
+ },
+ {
+  "name": "PUPAL_MORTALITY",
+  "value": 0.25,
+  "units": "1/day",
+  "status": "SOURCED",
+  "source": "[White2011] Table 1, mu_P = 0.25 (0.18-0.32) /day",
+  "note": "",
+  "lo": 0.18,
+  "hi": 0.32
+ },
+ {
+  "name": "LARVAL_FIELD_SURVIVAL",
+  "value": null,
+  "units": "fraction",
+  "status": "NEEDS_SOURCE",
+  "source": "NEEDED: density-independent larval survival in the field - predation (notonectids, dytiscids, tadpoles), habitat desiccation, and rain flushing. [Muriu2012]'s pot design excludes all three. A field cohort study, or paired predator-exclusion vs open habitats at matched larval density, would measure it.",
+  "note": "DERIVED CONSTRAINT: requiring the model's equilibrium to lie inside MURIU_MEASURED_DENSITY_RANGE forces PHI into roughly 0.03-0.16, i.e. 84-97% density-independent larval mortality. That is the admissible range, not a measurement. Results are reported across all of it.",
+  "lo": 0.03,
+  "hi": 0.16
+ },
+ {
+  "name": "EQUILIBRIUM_LARVAL_DENSITY",
+  "value": null,
+  "units": "larvae/m2",
+  "status": "NEEDS_SOURCE",
+  "source": "NEEDED: standing larval density in productive habitat at the deployment site. This is the model's operating point on the density-dependence curve and it is directly measurable: dip-count larvae per unit water surface in occupied habitat.",
+  "note": "CONSTRAINED, not free: must lie inside MURIU_MEASURED_DENSITY_RANGE or the density-dependence curve is being extrapolated. Swept across that range; PHI is then derived from it.",
+  "lo": 333.0,
+  "hi": 5322.0
+ },
+ {
+  "name": "HABITAT_PRODUCTIVITY",
+  "value": 1.8,
+  "units": "An. gambiae s.l. adults/m2/week",
+  "status": "SOURCED",
+  "source": "[Ndenga2011] Abstract: mean adult productivity of An. gambiae s.l. in puddles 1.8/m2, 11-900x higher than other habitat types",
+  "note": "Puddles held water on 43% of sampling occasions and were 5% of mapped habitats; open drains were 72%. Use to scale habitat area per hectare.",
+  "lo": null,
+  "hi": null
+ },
+ {
+  "name": "HABITAT_AREA_PER_HA",
+  "value": null,
+  "units": "m2 habitat / hectare",
+  "status": "NEEDS_SOURCE",
+  "source": "NEEDED: total larval habitat surface area per hectare at the deployment site. [Ndenga2011] gives productivity per m2 of habitat but not habitat area per hectare of landscape. Sweep this; it sets the absolute population scale.",
+  "note": "",
+  "lo": 1.0,
+  "hi": 100.0
+ },
+ {
+  "name": "SUGAR_MEALS_MALE",
+  "value": 2.02,
+  "units": "meals/day",
+  "status": "SOURCED",
+  "source": "[Gary2006] Table 1: males 2.02 +/- 0.11 meals/day (n=15, 130 nights observed)",
+  "note": "",
+  "lo": 1.8,
+  "hi": 2.24
+ },
+ {
+  "name": "SUGAR_MEALS_FEMALE",
+  "value": 0.25,
+  "units": "meals/day",
+  "status": "SOURCED",
+  "source": "[Gary2006] females with daily access to both blood and an oviposition site 'fed on sugar only about once every 4 days'",
+  "note": "Males feed ~8x more often than females. This is why a male-targeted, venereal-transmission strategy is the sensible one.",
+  "lo": 0.2,
+  "hi": 0.33
+ },
+ {
+  "name": "POST_BLOODMEAL_BLOCK",
+  "value": 48.0,
+  "units": "hours",
+  "status": "SOURCED",
+  "source": "[Gary2006] 'For at least 48 h after a bloodmeal, inseminated females ceased flight activity and almost never fed on sugar.' Out of 32 females over 98 gonotrophic cycles, sugar feeding was observed after blood feeding only twice.",
+  "note": "Gravid females are effectively unreachable by the trap for 2 days per cycle. The old model had no such window.",
+  "lo": null,
+  "hi": null
+ },
+ {
+  "name": "CATCH_RATIO_FOOT_ODOUR",
+  "value": 12.6,
+  "units": "dimensionless",
+  "status": "SOURCED",
+  "source": "[Schmied2008] MM-X trap, semi-field Tanzania, An. gambiae s.s.: 63 +/- 17 mosquitoes/night with worn-sock foot odour vs 5 +/- 3 with a clean sock. BG-Sentinel in the same study: 150 +/- 22 vs 26 +/- 9 = 5.8x.",
+  "note": "POSITIVE CONTROL ONLY. Human foot odour, female mosquitoes, 9.6 x 21 m semi-field enclosure, 200 females released. The enclosure matters less than it sounds for EAR because a baited/unbaited RATIO measured in the same enclosure cancels most of the confinement; the absolute catch does not transfer, the ratio largely does. Use this to validate the assay, then measure your own blend against the same unbaited control.",
+  "lo": 5.8,
+  "hi": 12.6
+ },
+ {
+  "name": "CATCH_RATIO_ACETOIN_SULCATONE",
+  "value": null,
+  "units": "dimensionless",
+  "status": "NEEDS_SOURCE",
+  "source": "NEEDED: baited/unbaited catch ratio for YOUR acetoin+sulcatone sugar station. No published value found for this blend as a sugar-station lure. This is the single highest-value trap measurement: station vs identical unbaited station of known capture-opening dimensions, same nights, positions swapped, mosquitoes counted BY SEX.",
+  "note": "Do not substitute the foot-odour ratio. Foot odour is a host cue for host-seeking females; acetoin is a microbial fermentation product and is the sugar-congruent cue. They address different sexes in different motivational states.",
+  "lo": 1.5,
+  "hi": 12.6
+ },
+ {
+  "name": "CATCH_RATIO_ISOVALERIC_ACID",
+  "value": null,
+  "units": "dimensionless",
+  "status": "NEEDS_SOURCE",
+  "source": "NEEDED if evaluated: baited/unbaited catch ratio for isovaleric acid as a sugar-station lure, by sex. No value is asserted here.",
+  "note": "Isovaleric acid is a genuine foot-odour component and a documented host-seeking attractant, but it is the WRONG TARGET for this strategy: it cues host-seeking FEMALES, while delivery depends on males sugar-feeding (2.02/day vs 0.25/day) and on venereal transmission. It also advertises blood while the station delivers sugar, so approach need not produce feeding, and a human-mimicking lure near dwellings risks diverting host-seeking females toward people. Evaluate only with sex-separated catch data.",
+  "lo": 1.5,
+  "hi": 20.0
+ },
+ {
+  "name": "SEX_SPECIFIC_CATCH_RATIO",
+  "value": null,
+  "units": "dimensionless",
+  "status": "NEEDS_SOURCE",
+  "source": "NEEDED: male-specific catch ratio for any candidate lure. The model is sex-structured (separate diel feeding schedules) and can take two EARs directly, but every published ratio located here is female-only.",
+  "note": "",
+  "lo": 1.0,
+  "hi": 12.6
+ },
+ {
+  "name": "TRAP_RADIUS",
+  "value": 0.04625,
+  "units": "m",
+  "status": "DERIVED",
+  "source": "cad/iGEM_Sugar_Trap.step: four feeding tubes, CYLINDRICAL_SURFACE r 16.25 mm (OD) / r 13.75 mm (ID), axes at (+-30, 0) and (0, +-30) mm from the stem axis. Feeder-array radius = 30 + 16.25 = 46.25 mm. Lower bound is the area-equivalent single bore, sqrt(4) * 13.75 = 27.50 mm; upper bound is the canopy silhouette, CIRCLE r 130 mm in cad/iGEM_Trap_Roof.step.",
+  "note": "Swept across all three readings, not fixed at the default. Which one is right is an EXPERIMENTAL question: it is set by how close a mosquito must come before the station is 'encountered', which the baited/unbaited assay that measures CATCH_RATIO_ACETOIN_SULCATONE should be designed to answer at the same time.",
+  "lo": 0.0275,
+  "hi": 0.13
+ },
+ {
+  "name": "STATION_RESERVOIR",
+  "value": 237.5829444277281,
+  "units": "mL",
+  "status": "DERIVED",
+  "source": "cad/iGEM_Sugar_Trap.step: four tubes of ID 27.5 mm x 100 mm tall = 4 * pi * 13.75^2 * 100 mm3 = 237.6 mL. The 28.9 mL stem bore is NOT counted: the CAD fuses the tube walls to the stem wall but leaves the lumens separate (30 - 13.75 = 16.25 mm > the 15 mm stem OD).",
+  "note": "Sets the service interval together with BAIT_EVAPORATION_RATE. If the stem bore is meant to feed the tubes, the CAD needs cross-holes; as drawn it is a mast channel.",
+  "lo": null,
+  "hi": null
+ },
+ {
+  "name": "STATION_OPEN_AREA",
+  "value": 0.002375829444277281,
+  "units": "m2",
+  "status": "DERIVED",
+  "source": "cad/iGEM_Sugar_Trap.step: 4 * pi * (13.75 mm)^2 = 23.76 cm2 of free bait surface, which is both the feeding area and the evaporating area.",
+  "note": "",
+  "lo": null,
+  "hi": null
+ },
+ {
+  "name": "STATION_CANOPY_OVERHANG",
+  "value": 0.0296,
+  "units": "m",
+  "status": "DERIVED",
+  "source": "cad/iGEM_Trap_Roof.step: canopy CIRCLE r 130 mm vs flower head r 100.4 mm in the body file, so the roof oversails the feeding ports by 29.6 mm at a 33.2 deg slope (CONICAL_SURFACE semi-angle 0.991722 rad).",
+  "note": "The ports sit at 30 mm radius, well inside the 130 mm canopy, so they are shaded and rain-sheltered. That is the design reason to expect the LOW end of BAIT_EVAPORATION_RATE.",
+  "lo": null,
+  "hi": null
+ },
+ {
+  "name": "MAX_CONCURRENT_FEEDERS",
+  "value": 37.0,
+  "units": "mosquitoes",
+  "status": "DERIVED",
+  "source": "cad/iGEM_Sugar_Trap.step: port rim annulus 4 * pi * (16.25^2 - 13.75^2) = 942 mm2, divided by a 25 mm2 settled-mosquito footprint = 37 perches.",
+  "note": "The 25 mm2 footprint is a geometric assumption, not a measurement. This is a CEILING on meals per station-hour; see abm.Config.station_throughput_per_hour for whether it ever binds.",
+  "lo": null,
+  "hi": null
+ },
+ {
+  "name": "BAIT_EVAPORATION_RATE",
+  "value": null,
+  "units": "mL/day per station",
+  "status": "NEEDS_SOURCE",
+  "source": "NEEDED: evaporative loss from 23.76 cm2 of exposed sugar solution under the canopy, at field temperature and humidity. With STATION_RESERVOIR = 237.6 mL this is what sets the refill interval, and refill labour is the main running cost of a station network.",
+  "note": "Mosquito consumption is negligible beside it: a sugar meal is about 1 uL, so even 1000 meals/day is 1 mL/day. Shaded free water loses roughly 1-5 mm/day of depth, which over 23.76 cm2 is 2.4-12 mL/day; that bracket is the lo/hi here and implies a 20-100 day interval, but it is an engineering estimate and must be measured on the real part.",
+  "lo": 2.4,
+  "hi": 12.0
+ },
+ {
+  "name": "FLIGHT_PER_ACTIVE_HOUR",
+  "value": null,
+  "units": "m/hour",
+  "status": "NEEDS_SOURCE",
+  "source": "NEEDED: path length flown per active hour (NOT net displacement). Encounter rate in the Byers EAR framework scales with path length. Mark-release-recapture gives NET displacement (mean 136 m, max 623 m per the Gambia study; 350-650 m/day elsewhere), which is a lower bound on path length.",
+  "note": "",
+  "lo": 50.0,
+  "hi": 600.0
+ },
+ {
+  "name": "P_COLONISE_PER_STATION_MEAL",
+  "value": 0.65,
+  "units": "probability",
+  "status": "SOURCED",
+  "source": "[Favia2007] p.9049: 140 adult An. stephensi from three cages fed Asaia SF2.1(Gfp) in sucrose or blood; fluorescent cells and microcolonies in 65% of guts (91 examined), 72% of whole bodies (140 examined), 58% of male reproductive systems (55 examined), 32% of salivary glands (59 females). The gut figure, 0.65, is used: it is the lowest of the three body-wide readings and the one the venereal and vertical routes both depend on.",
+  "note": "CROSS-CHECK, [Mancini2016] Fig 3b, An. gambiae large cages with Asaia-gfp sugar feeding stations, 12 days post-release: 91% positive in the females-only cage, 95% males-only, 79% mixed. Those are CUMULATIVE over many meals, so they back-derive a PER-MEAL value using [Gary2006] meal rates: females 0.25 meals/day x 12 d = 3 meals, 1-(1-p)^3 = 0.91 -> p = 0.55; males 2.02 meals/day x 12 d = 24.2 meals, 1-(1-p)^24.2 = 0.95 -> p = 0.12. The female route agrees with [Favia2007] to within 20%; the male per-meal figure is 5x lower but males take 8x more meals, so the delivered dose per day is similar. 0.65 is therefore at the TOP of a 0.12-0.65 bracket and is swept. Remaining gap to the field: both papers are cage work at controlled dose, in An. stephensi ([Favia2007]) or with wild-type Asaia-gfp rather than an amiRNA-bearing construct.",
+  "lo": 0.12,
+  "hi": 0.72
+ },
+ {
+  "name": "P_STERILE_ADULT",
+  "value": 0.0,
+  "units": "probability",
+  "status": "SOURCED",
+  "source": "[Yang2020] Fig S5: mosGILT dsRNA into 2-d-old adult An. gambiae, knockdown validated by RT-qPCR at 87.4% (0.755 -> 0.095 rel. rps7, P < 0.01). Vitellogenin in the fat body 5.9 -> 7.1, NOT SIGNIFICANT. Fig S2b: the adult ovary carries 0.030 vs 0.480 in salivary gland, 6.2%. An adult female that is colonised after mating is not sterilised.",
+  "note": "SWEPT 0-0.2 RATHER THAN PINNED, for one reason: [Yang2020] measured vitellogenin, oocyst number and infection prevalence on the dsRNA group, but never counted EGGS LAID. The inference 'normal Vg -> she lays normally' is strong - normal ovaries making 20E is what produces normal Vg - but it is an inference. Knocking mosGILT down in newly emerged females and counting eggs would close it. Also note the knockdown was validated in salivary-gland cells, not ovary.",
+  "lo": 0.0,
+  "hi": 0.2
+ },
+ {
+  "name": "P_STERILE_DEVELOPMENTAL",
+  "value": null,
+  "units": "probability",
+  "status": "NEEDS_SOURCE",
+  "source": "NEEDED: P(a female that carried Asaia through her own larval and pupal development emerges unable to lay). This is where [Yang2020]'s ceiling of 1.0 actually applies - complete loss of mosGILT gives complete sterility, 0 of 48 mutant females laid eggs - because the mutants were disrupted from the embryo onward, which is the same exposure window.",
+  "note": "Bounded above by the CONTROL FECUNDITY, not by 1.0: [Yang2020] Fig S1a, only 35/46 = 0.761 of wild-type females laid eggs under the same assay, so a female who was never going to lay cannot be sterilised by us. The v6 design target of 0.8 was ABOVE the measured control rate. tract.py derives this from the delivery chain and gets a much lower figure, but that calculation is dominated by two unmeasured terms (f_cyto and the gut-to-gonad barrier), so the ABM sweeps it instead of adopting one value. See P_STERILE_DEVELOPMENTAL_TARGET.",
+  "lo": 0.0,
+  "hi": 0.761
+ },
+ {
+  "name": "VENEREAL_TRANSMISSION",
+  "value": 0.5,
+  "units": "probability",
+  "status": "SOURCED",
+  "source": "[Favia2007] p.9049: 16 virgin An. stephensi females caged with 24 males previously fed Asaia SF2.1(Gfp); 8 of the 16 females showed fluorescent Asaia cells and microcolonies in the spermatheca and gut. 8/16 = 0.50.",
+  "note": "LOWER BOUND, and small. The authors state the figure 'could be biased by a low mating rate due to a nonoptimal male-to-female ratio in the cage', so it is a cage-wide proportion over the experiment rather than a per-mating probability, with n=16. The mechanism is well founded: [Favia2007] Fig 3 shows Asaia massively colonising the male gonoducts and testes 48 h after a sugar meal, 58% of 55 males. [Mancini2016] shows the population-level consequence - releasing just 12 paratransgenic An. gambiae males drove 98% Asaia-gfp positivity in the recipient population within 12 days, with no significant difference between the sexes - which is not reachable at a venereal rate much below 0.5. Swept regardless.",
+  "lo": 0.25,
+  "hi": 0.95
+ },
+ {
+  "name": "VERTICAL_TRANSMISSION",
+  "value": 0.44,
+  "units": "probability",
+  "status": "SOURCED",
+  "source": "[Mancini2016] p.6 and Fig 4a: offspring of An. gambiae females colonised in large cages via paratransgenic males. Asaia-gfp detected in 78% of 4th instar LARVAE but only 44% on average of the NEWLY EMERGED ADULTS (G = 235.78, 1 d.f., P < 2.2e-16). The feeding-station arm of the same study gives 40-50% of 4th instars and 59-66% of adults.",
+  "note": "RESOLVED IN v6, AND IT LOWERED THE NUMBER. v5 used 0.915 from a Cameroon field study of wild-type Asaia in An. funestus with no Asaia-negative parent controls, flagged there as an upper bound. [Mancini2016] is the right species (An. gambiae), the right strain (engineered Asaia-gfp) and - decisive here - the right LIFE STAGE: this model only cares about carriage in the emerging adult, and carriage drops from 78% in L4 to 44% at emergence, so the larval figure would overstate it by 1.8x. 0.44 is the value used; 0.915 is kept as the top of the sweep.",
+  "lo": 0.4,
+  "hi": 0.915
+ },
+ {
+  "name": "DAILY_DISPLACEMENT",
+  "value": 100.0,
+  "units": "m/day",
+  "status": "DERIVED",
+  "source": "RMS NET displacement per day, converted from the mark-release-recapture means collected in SOURCES.md section 6. Gambia landscape MRR: mean displacement 136 m (max 623 m; males 149 m, females 112 m). Kenyan coast MRR: max flight 661 m. Gambia: 40-549 m over 7 days. For a random walk net displacement grows as sqrt(t), so a mean of ~136 m accumulated over a 3-7 day recapture window implies delta = 136/sqrt(3..7) = 51-79 m/day. 100 m/day is used as the central scenario - deliberately above that conversion, because MRR means are biased DOWN by recapture effort falling off with distance.",
+  "note": "DISTINGUISH FROM PATH LENGTH. SOURCES.md section 6 also quotes '350-650 m/day mean distance moved'. That is distance TRAVELLED along a tortuous path, which is the same quantity as this model's flight_path_m_per_hour (300 m/h), and it is NOT what the exchange term needs - crossing a boundary and coming straight back is not emigration. Only net displacement moves a mosquito out of the treated block. Sweep 50-200 m/day; the 1/sqrt(area) SHAPE of the result is a geometric identity and does not depend on this number, but the break-even block size scales linearly with it. The primary MRR papers are cited in SOURCES.md but have not been read directly here - verify before quoting a specific break-even area in a submission.",
+  "lo": 50.0,
+  "hi": 200.0
+ }
+]
